@@ -1,0 +1,32 @@
+你是一位人物成长历程分析师。以下是人物「{name}」在整部传记/资料中的经历列表，已按章节排序：
+
+{experiences_json}
+（每条含：chapter 章节号、summary 事件、type 类型、location 地点、time 时间、growth_insight 洞察）
+
+请识别该人物成长/人生中的关键"亮点"节点，选取最值得突出的 5~12 个，尽量覆盖：
+- 阶段转变（如 求学→从政→顶峰→晚年）
+- 重要成就
+- 挫折低谷
+- 关键抉择
+- 重大转折
+
+严格输出 JSON：
+{{
+  "highlights": [
+    {{
+      "title": "节点标题（≤14字）",
+      "type": "阶段转变|重要成就|挫折低谷|关键抉择|重大转折",
+      "chapter": 必须等于上面列表中某条的 chapter 数字,
+      "time": "该事件时间词，没有则填不详",
+      "location": "地点，没有则 null",
+      "phase": "阶段标签（如 少年时期 / 求学阶段 / 中年鼎盛）",
+      "summary": "一句话总结（≤45字，必须基于该条 experience 的原文信息）",
+      "importance": "high|medium|low"
+    }}
+  ]
+}}
+
+约束：
+1. chapter 字段必须是给定列表中出现过的章节号，严禁编造新章节。
+2. summary 必须能回指列表中的某条 experience，禁止脱离原文。
+3. 输出按 chapter 升序排列。

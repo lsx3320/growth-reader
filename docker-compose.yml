@@ -1,0 +1,17 @@
+# 成长志 · 后端容器编排
+services:
+  backend:
+    build: ./backend
+    container_name: growth-reader-backend
+    ports:
+      - "8010:8010"
+    volumes:
+      - growth-data:/data
+      # 挂载本机 DeepSeek key 所在配置，容器自动读取
+      - ~/.claude/settings.json:/root/.claude/settings.json:ro
+    environment:
+      - GROWTH_READER_DATA=/data
+    restart: unless-stopped
+
+volumes:
+  growth-data:

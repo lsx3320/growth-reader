@@ -1,0 +1,170 @@
+@import 'tailwindcss';
+
+/* 成长志 · 深色后台面板设计 token（琥珀主色 = 成长亮点） */
+:root {
+  color-scheme: dark;
+  --background: 240 6% 7%;
+  --foreground: 220 8% 92%;
+  --card: 240 5% 10%;
+  --card-foreground: 220 8% 92%;
+  --popover: 240 5% 10%;
+  --popover-foreground: 220 8% 92%;
+  --primary: 38 92% 55%;
+  --primary-foreground: 240 6% 7%;
+  --secondary: 240 4% 16%;
+  --secondary-foreground: 220 8% 92%;
+  --muted: 240 4% 16%;
+  --muted-foreground: 220 5% 62%;
+  --accent: 38 80% 60%;
+  --accent-foreground: 240 6% 7%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 220 8% 92%;
+  --border: 240 4% 18%;
+  --input: 240 4% 18%;
+  --ring: 38 92% 55%;
+  --radius: 0.5rem;
+  --grid-bg: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family:
+      'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+      'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* 等宽字体：章节/时间数字 */
+.font-mono-nums {
+  font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 内容区淡网格背景 */
+.grid-bg {
+  background-color: hsl(var(--background));
+  background-image: var(--grid-bg);
+  background-size: 24px 24px;
+}
+
+/* ============ 阅读器主题（电子书质感） ============ */
+.reader {
+  --reader-bg: #f6f1e7;          /* 纸白 */
+  --reader-fg: #3a3226;
+  --reader-muted: #8a7f6b;
+  --reader-accent: #b4833f;
+  --reader-border: #e5dcc8;
+  --reader-font: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+}
+.reader.reader-sepia {
+  --reader-bg: #eae0cd;          /* 护眼 */
+  --reader-fg: #4a3f2e;
+  --reader-muted: #8d806a;
+  --reader-accent: #9a6b2f;
+  --reader-border: #d9ccb0;
+}
+.reader.reader-night {
+  --reader-bg: #151a17;          /* 夜间 */
+  --reader-fg: #c8c2b4;
+  --reader-muted: #7d776b;
+  --reader-accent: #c99a4a;
+  --reader-border: #2a302b;
+}
+.reader-font-kai { --reader-font: 'Kaiti SC', 'STKaiti', 'KaiTi', serif; }
+.reader-font-sans { --reader-font: 'Noto Sans SC', -apple-system, 'PingFang SC', sans-serif; }
+
+.reader-surface {
+  background-color: var(--reader-bg);
+  color: var(--reader-fg);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* 正文排版：首行缩进、两端对齐、舒适行高 */
+.reader-body {
+  font-family: var(--reader-font);
+  font-size: var(--reader-size, 17px);
+  line-height: var(--reader-line, 1.9);
+  letter-spacing: 0.02em;
+}
+.reader-body p {
+  text-indent: 2em;
+  text-align: justify;
+  margin: 0;
+}
+.reader-body p + p {
+  margin-top: calc(var(--reader-line, 1.9) * 0.55em);
+}
+.reader-chapter-title {
+  font-family: var(--reader-font);
+  font-weight: 600;
+  font-size: 1.45em;
+  text-align: center;
+  letter-spacing: 0.08em;
+  margin-bottom: 2em;
+  color: var(--reader-fg);
+}
+
+/* 阅读器内实体高亮（适配纸白背景） */
+.reader-surface .hl-person { color: #1d6fb8; background: rgba(29, 111, 184, 0.08); border-radius: 2px; padding: 0 1px; }
+.reader-surface .hl-location { color: #2e7d4f; background: rgba(46, 125, 79, 0.08); border-radius: 2px; padding: 0 1px; }
+.reader-surface .hl-org { color: #7b4bb3; background: rgba(123, 75, 179, 0.08); border-radius: 2px; padding: 0 1px; }
+.reader-surface .reader-night .hl-person { color: #7fb4e8; }
+.reader-surface .reader-night .hl-location { color: #7fc9a0; }
+.reader-surface .reader-night .hl-org { color: #bd9ae8; }
+
+/* 沉浸模式 */
+.reader-immersive {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow-y: auto;
+  background: var(--reader-bg);
+}
+
+/* 阅读器滚动进度条 */
+.reader-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--reader-accent);
+  z-index: 60;
+  transition: width 0.1s linear;
+}
